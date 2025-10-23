@@ -1,73 +1,94 @@
-# Welcome to your Lovable project
+# 🎲 DiceMint — Play-to-Earn Web3 NFT Dice Game (Powered by Hedera)
 
-## Project info
+**DiceMint** is a decentralized play-to-earn game built on **Hedera Hashgraph**.  
+Players roll digital dice to test their luck, and every lucky roll can mint an **NFT reward** or earn **$DICE tokens**.  
+All gameplay events, transactions, and NFT ownership records are **verifiable on-chain** through the **Mirror Node API**.  
 
-**URL**: https://lovable.dev/projects/b082174e-ba49-4cf9-978a-40e6996b12e6
+---
 
-## How can I edit this code?
+## 🌟 Overview
 
-There are several ways of editing your application.
+**DiceMint** combines gaming, NFTs, and Web3 in one interactive dApp.  
+Players connect their **HashPack Wallet**, roll dice via a **Hedera Smart Contract**, and receive **HTS NFTs** as rewards for winning rolls.  
+Every game roll and mint is recorded on-chain and visible via the **Hedera Mirror Node** for transparency.
 
-**Use Lovable**
+---
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/b082174e-ba49-4cf9-978a-40e6996b12e6) and start prompting.
+## ✨ Key Features
 
-Changes made via Lovable will be committed automatically to this repo.
+### 🎮 Gameplay
+- Roll a digital dice to test your luck (randomized result from 1–6)
+- Smart Contract determines if the player wins
+- Lucky rolls (e.g., rolling a 6) automatically trigger **NFT minting**
 
-**Use your preferred IDE**
+### 💎 NFT Minting
+- Mint NFTs via the **Hedera Token Service (HTS)** using REST API `/api/v1/tokens`
+- Each NFT represents a collectible dice-themed asset
+- NFT metadata includes rarity level and dice result
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### 🧾 On-Chain Transparency
+- All rolls, mints, and transfers are recorded on **Hedera Mirror Node**
+- Players can view verifiable transaction records:
+GET /api/v1/transactions?account.id=0.0.xxxx
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+yaml
+Copy code
 
-Follow these steps:
+### 🪙 Tokenized Economy
+- **$DICE Token**: Fungible token for in-game rewards
+- Players can earn, stake, or redeem $DICE tokens
+- Smart contract controls token distribution fairness
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+### 💼 Wallet Integration
+- Seamless **HashPack Wallet** integration using `hashconnect`
+- Players can connect wallet, fund game balance, and claim NFTs instantly
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+---
 
-# Step 3: Install the necessary dependencies.
-npm i
+## 🧩 System Architecture
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+Frontend (React + TypeScript + TailwindCSS)
+│
+├── HashPack Wallet (hashconnect)
+│ └── Authentication & Payments
+│
+├── Backend (Node.js + Express)
+│ ├── Game logic APIs
+│ ├── Smart contract calls
+│ ├── NFT minting via Hedera REST API
+│ ├── Mirror Node verification
+│
+├── Hedera Smart Contract Service
+│ └── Dice roll randomness + reward validation
+│
+├── Hedera Token Service (HTS)
+│ └── NFT minting & token management
+│
+└── Mirror Node API
+└── On-chain transaction verification
 
-**Edit a file directly in GitHub**
+yaml
+Copy code
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+---
 
-**Use GitHub Codespaces**
+## 🪩 Tech Stack
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+| Layer | Technology |
+|--------|-------------|
+| **Frontend** | React, TypeScript, TailwindCSS, Framer Motion |
+| **Backend** | Node.js, Express |
+| **Blockchain** | Hedera Token Service + Smart Contracts |
+| **Wallet** | HashPack (`hashconnect` SDK) |
+| **Database** | MongoDB / Supabase (for scores & leaderboard) |
+| **Storage** | IPFS for NFT metadata |
+| **APIs** | Hedera REST API + Mirror Node API |
 
-## What technologies are used for this project?
+---
 
-This project is built with:
+## ⚙️ Setup & Installation
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/b082174e-ba49-4cf9-978a-40e6996b12e6) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+### 1. Clone Repository
+```bash
+git clone https://github.com/your-username/dicemint-dapp.git
+cd dicemint-dapp
