@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 280 50% 6%;
+    --foreground: 340 100% 95%;
+
+    --card: 280 40% 10%;
+    --card-foreground: 340 100% 95%;
+
+    --popover: 280 50% 8%;
+    --popover-foreground: 340 100% 95%;
+
+    --primary: 330 100% 71%;
+    --primary-foreground: 280 50% 10%;
+
+    --secondary: 343 73% 60%;
+    --secondary-foreground: 340 100% 95%;
+
+    --muted: 280 30% 20%;
+    --muted-foreground: 340 50% 70%;
+
+    --accent: 350 100% 88%;
+    --accent-foreground: 280 50% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 340 100% 95%;
+
+    --border: 280 30% 20%;
+    --input: 280 30% 18%;
+    --ring: 330 100% 71%;
+
+    --radius: 1rem;
+
+    /* Pink neon theme gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(330, 100%, 71%), hsl(343, 73%, 60%));
+    --gradient-glow: linear-gradient(135deg, hsl(330, 100%, 71%), hsl(280, 80%, 60%));
+    --gradient-card: linear-gradient(135deg, hsl(280, 40%, 10%) 0%, hsl(280, 50%, 15%) 100%);
+    
+    /* Neon glow effects */
+    --glow-pink: 0 0 20px hsl(330, 100%, 71% / 0.5), 0 0 40px hsl(330, 100%, 71% / 0.3);
+    --glow-strong: 0 0 30px hsl(330, 100%, 71% / 0.8), 0 0 60px hsl(330, 100%, 71% / 0.5);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 280 50% 6%;
+    --foreground: 340 100% 95%;
+
+    --card: 280 40% 10%;
+    --card-foreground: 340 100% 95%;
+
+    --popover: 280 50% 8%;
+    --popover-foreground: 340 100% 95%;
+
+    --primary: 330 100% 71%;
+    --primary-foreground: 280 50% 10%;
+
+    --secondary: 343 73% 60%;
+    --secondary-foreground: 340 100% 95%;
+
+    --muted: 280 30% 20%;
+    --muted-foreground: 340 50% 70%;
+
+    --accent: 350 100% 88%;
+    --accent-foreground: 280 50% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 340 100% 95%;
+
+    --border: 280 30% 20%;
+    --input: 280 30% 18%;
+    --ring: 330 100% 71%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Glassmorphism effect */
+  .glass {
+    @apply bg-card/40 backdrop-blur-xl border border-border/50;
+  }
+
+  /* Neon glow effects */
+  .glow-pink {
+    box-shadow: var(--glow-pink);
+  }
+
+  .glow-strong {
+    box-shadow: var(--glow-strong);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent;
+  }
+
+  /* Animated gradient background */
+  .animated-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(330, 100%, 71%),
+      hsl(343, 73%, 60%),
+      hsl(280, 80%, 60%)
+    );
+    background-size: 200% 200%;
+    animation: gradient-shift 8s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* Dice roll animation */
+  @keyframes dice-roll {
+    0% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(90deg) scale(1.1); }
+    50% { transform: rotate(180deg) scale(1); }
+    75% { transform: rotate(270deg) scale(1.1); }
+    100% { transform: rotate(360deg) scale(1); }
+  }
+
+  .dice-rolling {
+    animation: dice-roll 0.8s ease-in-out;
+  }
+
+  /* Floating animation */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Pulse glow */
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px hsl(330, 100%, 71% / 0.5); }
+    50% { box-shadow: 0 0 40px hsl(330, 100%, 71% / 0.8), 0 0 60px hsl(330, 100%, 71% / 0.5); }
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
